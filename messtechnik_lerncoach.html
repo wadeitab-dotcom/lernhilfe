@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messtechnik Lerncoach – Dein Weg zum Bestehen</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,800;9..144,900&family=Crimson+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F5F1E8;
+  --paper-dark: #EDE5D3;
+  --paper-darker: #E0D6BD;
+  --ink: #1A2332;
+  --ink-soft: #2C3E50;
+  --accent: #C8553D;
+  --accent-dark: #A03D29;
+  --green: #4A7C59;
+  --green-soft: #D8E8DC;
+  --green-bg: #EEF6EF;
+  --red: #B8434B;
+  --red-soft: #F4DDDE;
+  --red-bg: #FAECEE;
+  --highlight: #F4D35E;
+  --blue: #4F8CB8;
+  --blue-soft: #DCEAF2;
+  --blue-bg: #EDF4F8;
+  --grid: rgba(26, 35, 50, 0.04);
+  --grid-dark: rgba(26, 35, 50, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* ===== HEADER ===== */
+header {
+  text-align: center;
+  padding: 60px 20px 80px;
+  position: relative;
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: clamp(40px, 7vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 16px;
+  font-variation-settings: "opsz" 144;
+}
+
+h1 .accent {
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.subtitle {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-style: italic;
+  color: var(--ink-soft);
+  max-width: 700px;
+  margin: 0 auto 40px;
+  font-weight: 400;
+}
+
+.stamp {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 2px solid var(--red);
+  color: var(--red);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  background: var(--red-bg);
+  box-shadow: 3px 3px 0 var(--red-soft);
+}
+
+/* ===== NAVIGATION ===== */
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 60px 0;
+  padding: 30px;
+  background: var(--paper-dark);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  position: relative;
+}
+
+.nav-grid::before {
+  content: "INHALT";
+  position: absolute;
+  top: -12px;
+  left: 24px;
+  background: var(--paper);
+  padding: 0 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--ink-soft);
+}
+
+.nav-item {
+  display: block;
+  padding: 12px 16px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  text-decoration: none;
+  color: var(--ink);
+  font-family: 'Crimson Pro', serif;
+  font-size: 15px;
+  transition: all 0.2s;
+  position: relative;
+  border-radius: 3px;
+}
+
+.nav-item:hover {
+  background: var(--highlight);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.nav-item .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+/* ===== SECTIONS ===== */
+section {
+  margin: 100px 0;
+  position: relative;
+}
+
+.section-header {
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 800;
+  font-size: clamp(32px, 4.5vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  font-variation-settings: "opsz" 144;
+}
+
+h2 .italic {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.section-intro {
+  font-size: 20px;
+  color: var(--ink-soft);
+  max-width: 720px;
+  font-style: italic;
+  font-family: 'Fraunces', serif;
+}
+
+h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 26px;
+  margin: 40px 0 16px;
+  letter-spacing: -0.01em;
+}
+
+h4 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 20px;
+  margin: 24px 0 10px;
+}
+
+p { margin-bottom: 14px; }
+
+strong { font-weight: 700; color: var(--ink); }
+
+/* ===== ERROR CARDS ===== */
+.error-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.error-card {
+  background: var(--paper-dark);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 28px;
+  position: relative;
+  transition: transform 0.2s;
+}
+
+.error-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.error-card .icon {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 16px;
+}
+
+.error-card h4 {
+  font-size: 22px;
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+
+.error-card .type {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--ink-soft);
+}
+
+.error-card .example {
+  background: var(--paper);
+  padding: 14px;
+  border-left: 3px solid var(--accent);
+  font-style: italic;
+  font-size: 16px;
+  margin-top: 14px;
+  border-radius: 0 4px 4px 0;
+}
+
+.error-card .calibratable {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 4px 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.calibratable.yes {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.calibratable.no {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+/* ===== TYPE TAGS ===== */
+.tag-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 3px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tag.systematic { background: #3D5A7C; color: white; }
+.tag.random { background: #C18837; color: white; }
+
+/* ===== FORMULA BOX ===== */
+.formula-box {
+  background: var(--paper-dark);
+  border: 2px solid var(--ink);
+  padding: 30px;
+  margin: 30px 0;
+  position: relative;
+  border-radius: 4px;
+}
+
+.formula-box::before {
+  content: "FORMEL";
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  background: var(--paper);
+  padding: 0 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--accent);
+}
+
+.formula {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 22px;
+  text-align: center;
+  padding: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.formula .var {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.formula .op {
+  color: var(--ink-soft);
+  margin: 0 6px;
+}
+
+.formula-explain {
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  text-align: center;
+  font-style: italic;
+}
+
+/* ===== CALCULATOR ===== */
+.calc-card {
+  background: linear-gradient(135deg, var(--paper-dark) 0%, var(--paper) 100%);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 32px;
+  margin: 32px 0;
+  position: relative;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.calc-card::before {
+  content: "INTERAKTIV";
+  position: absolute;
+  top: -12px;
+  left: 24px;
+  background: var(--highlight);
+  padding: 3px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+
+.calc-title {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.calc-desc {
+  color: var(--ink-soft);
+  font-style: italic;
+  margin-bottom: 24px;
+  font-size: 16px;
+}
+
+.calc-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink-soft);
+  letter-spacing: 0.05em;
+}
+
+.input-group input {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  padding: 10px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.input-group input:focus {
+  outline: none;
+  background: var(--highlight);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.calc-output {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 24px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.calc-output .result-label {
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  color: var(--highlight);
+  margin-bottom: 8px;
+}
+
+.calc-output .result-value {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--paper);
+}
+
+.calc-output .calc-steps {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(245, 241, 232, 0.3);
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(245, 241, 232, 0.85);
+}
+
+.calc-output .calc-steps .step {
+  margin-bottom: 4px;
+}
+
+/* ===== WORKFLOW ===== */
+.workflow {
+  margin: 50px 0;
+  position: relative;
+}
+
+.workflow-step {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  padding: 20px;
+  background: var(--paper-dark);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.workflow-step:hover {
+  transform: translateX(8px);
+  background: var(--highlight);
+}
+
+.workflow-step .step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+  min-width: 60px;
+  font-variation-settings: "opsz" 144;
+}
+
+.workflow-step .step-content h4 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.workflow-step .step-content .formula-inline {
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--paper);
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-size: 14px;
+  margin-top: 8px;
+  display: inline-block;
+  border: 1px solid var(--ink);
+}
+
+.workflow-arrow {
+  text-align: center;
+  font-size: 28px;
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  margin: -4px 0;
+  font-weight: 700;
+}
+
+/* ===== TABLE ===== */
+.compare-table {
+  width: 100%;
+  margin: 30px 0;
+  border-collapse: collapse;
+  background: var(--paper-dark);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 16px;
+}
+
+.compare-table th {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 16px;
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.compare-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--paper-darker);
+  vertical-align: top;
+}
+
+.compare-table tr:last-child td { border-bottom: none; }
+
+.compare-table tr:hover td { background: var(--highlight); }
+
+.compare-table .yes { color: var(--green); font-weight: 700; }
+.compare-table .no { color: var(--red); font-weight: 700; }
+
+/* ===== MISTAKE ANALYSIS ===== */
+.mistake-card {
+  background: var(--paper-dark);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 24px;
+  margin: 24px 0;
+  position: relative;
+}
+
+.mistake-card .frage-label {
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  background: var(--red);
+  color: var(--paper);
+  padding: 4px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  border-radius: 3px;
+}
+
+.mistake-card h4 {
+  font-size: 22px;
+  margin-top: 0;
+  color: var(--ink);
+}
+
+.mistake-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+@media (max-width: 700px) {
+  .mistake-grid { grid-template-columns: 1fr; }
+}
+
+.mistake-box {
+  padding: 16px;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+.mistake-box.wrong {
+  background: var(--red-bg);
+  border: 1.5px solid var(--red);
+}
+
+.mistake-box.right {
+  background: var(--green-bg);
+  border: 1.5px solid var(--green);
+}
+
+.mistake-box .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.wrong .label { color: var(--red); }
+.right .label { color: var(--green); }
+
+.mistake-explanation {
+  background: var(--blue-bg);
+  border-left: 4px solid var(--blue);
+  padding: 16px 20px;
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.6;
+  border-radius: 0 4px 4px 0;
+}
+
+.mistake-explanation strong { color: var(--blue); }
+
+/* ===== INSIGHT BOX ===== */
+.insight {
+  background: var(--highlight);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 24px 28px;
+  margin: 30px 0;
+  position: relative;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.insight::before {
+  content: "💡 MERKEN";
+  position: absolute;
+  top: -12px;
+  left: 20px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 4px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.insight p { margin: 0; font-size: 17px; font-weight: 500; }
+
+.warning {
+  background: var(--red-bg);
+  border: 2px solid var(--red);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin: 24px 0;
+  position: relative;
+}
+
+.warning::before {
+  content: "⚠ ACHTUNG";
+  position: absolute;
+  top: -12px;
+  left: 20px;
+  background: var(--red);
+  color: var(--paper);
+  padding: 4px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  border-radius: 3px;
+}
+
+.warning p { margin: 0; font-size: 16px; }
+
+/* ===== SVG DISTRIBUTIONS ===== */
+.distribution-viz {
+  background: var(--paper-dark);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 30px;
+  margin: 30px 0;
+}
+
+.distribution-viz svg {
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ===== QUIZ ===== */
+.quiz-card {
+  background: var(--paper-dark);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 28px;
+  margin: 24px 0;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.quiz-question {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.quiz-question .qnum {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quiz-option {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  padding: 14px 18px;
+  font-family: 'Crimson Pro', serif;
+  font-size: 16px;
+  cursor: pointer;
+  text-align: left;
+  border-radius: 4px;
+  transition: all 0.2s;
+  color: var(--ink);
+}
+
+.quiz-option:hover:not(.answered) {
+  background: var(--highlight);
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.quiz-option.correct {
+  background: var(--green-bg);
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: 600;
+}
+
+.quiz-option.incorrect {
+  background: var(--red-bg);
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.quiz-option .marker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  margin-right: 10px;
+  color: var(--accent);
+}
+
+.quiz-explanation {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--blue-bg);
+  border-left: 4px solid var(--blue);
+  border-radius: 0 4px 4px 0;
+  font-size: 15px;
+  display: none;
+}
+
+.quiz-explanation.show { display: block; }
+
+.quiz-explanation strong { color: var(--blue); }
+
+/* ===== INFO COLUMNS ===== */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin: 30px 0;
+}
+
+@media (max-width: 800px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+
+.info-block {
+  background: var(--paper-dark);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 24px;
+}
+
+.info-block h4 {
+  margin-top: 0;
+  color: var(--accent);
+  border-bottom: 2px dashed var(--ink-soft);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  margin-top: 120px;
+  padding-top: 40px;
+  border-top: 2px solid var(--ink);
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+footer .signature {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-style: italic;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+/* ===== UTILITIES ===== */
+.mono { font-family: 'JetBrains Mono', monospace; }
+.highlight-text {
+  background: linear-gradient(180deg, transparent 60%, var(--highlight) 60%);
+  padding: 0 2px;
+}
+
+.center { text-align: center; }
+
+ul, ol { margin-left: 24px; margin-bottom: 16px; }
+li { margin-bottom: 6px; }
+
+/* Decorative arrow */
+.scribble-arrow {
+  display: inline-block;
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="eyebrow">⟶ Lerncoach Messtechnik</div>
+  <h1>Auswertung von <span class="accent">Messreihen</span><br>verstehen.</h1>
+  <p class="subtitle">Eine interaktive Lernhilfe — gebaut aus deinen Fehlern, ausgerichtet auf dein Bestehen.</p>
+  <div class="stamp">Klausur nicht bestanden → Comeback geplant</div>
+</header>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="nav-grid">
+  <a href="#fehler" class="nav-item"><span class="num">01</span>Fehler-Atlas</a>
+  <a href="#statistik" class="nav-item"><span class="num">02</span>Statistik-Grundlagen</a>
+  <a href="#kalibrierung" class="nav-item"><span class="num">03</span>Kalibrierung & Korrektion</a>
+  <a href="#verteilungen" class="nav-item"><span class="num">04</span>Verteilungen</a>
+  <a href="#unsicherheit" class="nav-item"><span class="num">05</span>Messunsicherheit</a>
+  <a href="#workflow" class="nav-item"><span class="num">06</span>Der Workflow</a>
+  <a href="#fehleranalyse" class="nav-item"><span class="num">07</span>Deine Fehler</a>
+  <a href="#quiz" class="nav-item"><span class="num">08</span>Übungsquiz</a>
+</nav>
+
+<!-- ===== SECTION 1: FEHLER-ATLAS ===== -->
+<section id="fehler">
+  <div class="section-header">
+    <div class="section-num">SEKTION 01</div>
+    <h2>Der <span class="italic">Fehler</span>-Atlas</h2>
+    <p class="section-intro">Fünf Arten von Messfehlern. Wer sie verwechselt, verliert Punkte. Hier sind sie für immer eingeprägt.</p>
+  </div>
+
+  <div class="error-grid">
+
+    <div class="error-card">
+      <svg class="icon" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <rect x="10" y="20" width="40" height="25" rx="2" fill="none" stroke="#C8553D"/>
+        <line x1="18" y1="30" x2="42" y2="30" stroke="#C8553D"/>
+        <circle cx="30" cy="38" r="3" fill="#C8553D"/>
+        <path d="M30 12 L30 18" stroke="#C8553D"/>
+        <path d="M22 14 L38 14" stroke="#C8553D" stroke-dasharray="2 2"/>
+      </svg>
+      <h4>Gerätefehler</h4>
+      <div class="type">Eigenschaft des Messgeräts</div>
+      <p>Das Gerät selbst weicht ab — fertigungsbedingt, durch Verschleiß oder durch Fehlkonstruktion (z.B. Zweileiter- statt Vierleiterschaltung beim Widerstandsthermometer).</p>
+      <div class="example">Hebelwaage: ein Arm ist 0,3 mm länger als der andere.</div>
+      <div class="tag-group">
+        <span class="tag systematic">meist systematisch</span>
+        <span class="tag random">manchmal zufällig (z.B. Lagerspiel)</span>
+      </div>
+      <span class="calibratable yes">✓ kalibrierbar (teilweise)</span>
+    </div>
+
+    <div class="error-card">
+      <svg class="icon" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <circle cx="46" cy="14" r="6" fill="#F4D35E" stroke="#C8553D"/>
+        <line x1="46" y1="6" x2="46" y2="4" stroke="#C8553D"/>
+        <line x1="54" y1="14" x2="56" y2="14" stroke="#C8553D"/>
+        <line x1="40" y1="20" x2="38" y2="22" stroke="#C8553D"/>
+        <rect x="10" y="35" width="40" height="18" rx="2" fill="none" stroke="#C8553D"/>
+        <path d="M14 30 Q18 28 22 30 T30 30 T38 30" stroke="#C8553D" fill="none"/>
+      </svg>
+      <h4>Störeinfluss</h4>
+      <div class="type">Umwelteinfluss von außen</div>
+      <p>Eine äußere Größe (Temperatur, Magnetfeld, Erschütterung) beeinflusst die Messung. Lässt sich <strong>nicht</strong> über die Kalibrierung erfassen.</p>
+      <div class="example">Sonne erwärmt einen Arm der Hebelwaage → Längenänderung.</div>
+      <div class="tag-group">
+        <span class="tag systematic">systematisch</span>
+        <span class="tag random">oder zufällig</span>
+      </div>
+      <span class="calibratable no">✗ nicht kalibrierbar</span>
+    </div>
+
+    <div class="error-card">
+      <svg class="icon" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <rect x="22" y="8" width="16" height="40" rx="8" fill="none" stroke="#C8553D"/>
+        <circle cx="30" cy="42" r="4" fill="#C8553D"/>
+        <line x1="30" y1="38" x2="30" y2="16" stroke="#C8553D" stroke-width="3"/>
+        <path d="M14 30 Q18 26 14 22" stroke="#C8553D" fill="none" stroke-dasharray="2 2"/>
+        <path d="M46 30 Q42 26 46 22" stroke="#C8553D" fill="none" stroke-dasharray="2 2"/>
+      </svg>
+      <h4>Rückwirkung</h4>
+      <div class="type">Messgerät verändert das Messobjekt</div>
+      <p>Das Messen selbst verändert die Größe, die du messen willst. Klassisches Beispiel der Messtechnik.</p>
+      <div class="example">Kaltes Thermometer ins warme Wasser → Wasser kühlt ab, Anzeige zu niedrig.</div>
+      <div class="tag-group">
+        <span class="tag systematic">systematisch</span>
+      </div>
+      <span class="calibratable no">✗ nicht kalibrierbar</span>
+    </div>
+
+    <div class="error-card">
+      <svg class="icon" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <circle cx="30" cy="30" r="20" fill="none" stroke="#C8553D"/>
+        <circle cx="22" cy="26" r="3" fill="#C8553D"/>
+        <circle cx="38" cy="26" r="3" fill="#C8553D"/>
+        <circle cx="30" cy="38" r="3" fill="#C8553D"/>
+        <path d="M22 38 L20 42" stroke="#C8553D"/>
+        <path d="M38 38 L40 42" stroke="#C8553D"/>
+      </svg>
+      <h4>Repräsentativitätsfehler</h4>
+      <div class="type">Du misst nicht, was du messen willst</div>
+      <p>Die Messprobe oder der Messort repräsentiert das Messobjekt nicht — du misst zwar korrekt, aber die falsche Sache.</p>
+      <div class="example">Du misst Lufttemperatur an einer Heizung — willst aber Raumtemperatur wissen.</div>
+      <div class="tag-group">
+        <span class="tag systematic">meist systematisch</span>
+      </div>
+      <span class="calibratable no">✗ nicht kalibrierbar</span>
+    </div>
+
+    <div class="error-card" style="grid-column: 1 / -1; background: var(--blue-bg); border-color: var(--blue);">
+      <h4 style="color: var(--blue);">↑ Querschnitt: Systematischer vs. Zufälliger Fehler</h4>
+      <div class="type">Ist nicht eine fünfte Art — sondern die <em>Charakteristik</em> der oberen vier</div>
+      <div class="two-col" style="margin-top: 16px;">
+        <div style="background: var(--paper); padding: 18px; border-radius: 4px; border: 1.5px solid var(--ink);">
+          <strong style="color: #3D5A7C;">SYSTEMATISCH</strong>
+          <p style="font-size: 15px; margin-top: 8px;">Immer in dieselbe Richtung. Beispiel: Waage zeigt immer 0,2 kg zu viel an.</p>
+          <p style="font-size: 14px; font-style: italic; color: var(--ink-soft); margin: 0;">→ steckt im Erwartungswert<br>→ über Kalibrierung korrigierbar</p>
+        </div>
+        <div style="background: var(--paper); padding: 18px; border-radius: 4px; border: 1.5px solid var(--ink);">
+          <strong style="color: #C18837;">ZUFÄLLIG (aleatorisch)</strong>
+          <p style="font-size: 15px; margin-top: 8px;">Schwankt um den wahren Wert. Beispiel: Ablesefehler, Lagerspiel, Rauschen.</p>
+          <p style="font-size: 14px; font-style: italic; color: var(--ink-soft); margin: 0;">→ verschwindet bei ∞ Messungen<br>→ über Streuung beschrieben</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="insight">
+    <p><strong>Die goldene Regel:</strong> Was bei einer <em>Kalibrierung</em> nicht erfasst werden kann, sind <strong>Störeinflüsse</strong> und <strong>Rückwirkungen</strong>. Diese musst du durch Versuchsaufbau, Abschirmung oder andere Maßnahmen minimieren.</p>
+  </div>
+
+</section>
+
+<!-- ===== SECTION 2: STATISTIK ===== -->
+<section id="statistik">
+  <div class="section-header">
+    <div class="section-num">SEKTION 02</div>
+    <h2>Statistik-<span class="italic">Grundlagen</span></h2>
+    <p class="section-intro">Vier Größen, die du im Schlaf können musst. Eine davon hat dir die meisten Punkte gekostet.</p>
+  </div>
+
+  <h3>Die vier zentralen Größen</h3>
+
+  <div class="formula-box">
+    <h4 style="margin-top: 0; color: var(--accent);">1. Der Mittelwert x̄</h4>
+    <div class="formula">
+      <span class="var">x̄</span><span class="op">=</span><span style="font-size: 32px;">⅟</span><span class="var">n</span><span class="op">·</span>Σ <span class="var">x</span>ᵢ
+    </div>
+    <p class="formula-explain">Schätzt den Erwartungswert ab — wird besser, je mehr Messwerte du hast.</p>
+  </div>
+
+  <div class="formula-box">
+    <h4 style="margin-top: 0; color: var(--accent);">2. Die Streuung s (Standardabweichung)</h4>
+    <div class="formula">
+      <span class="var">s</span><span class="op">=</span>√<span style="font-size: 26px;">[</span><span style="font-size: 24px;">⅟</span><span class="op">(</span><span class="var">n</span><span class="op">-1)</span><span class="op">·</span>Σ<span class="op">(</span><span class="var">x</span>ᵢ<span class="op">-</span><span class="var">x̄</span><span class="op">)²</span><span style="font-size: 26px;">]</span>
+    </div>
+    <p class="formula-explain">Wie weit streuen die <strong>einzelnen Anzeigewerte</strong> um den Mittelwert?</p>
+  </div>
+
+  <div class="formula-box" style="background: var(--highlight); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink);">
+    <h4 style="margin-top: 0; color: var(--accent);">3. Die Streuung des Mittelwerts sₘ ⭐</h4>
+    <div class="formula" style="font-size: 28px;">
+      <span class="var">s</span><sub>m</sub><span class="op">=</span><span class="var">s</span><span class="op">/</span>√<span class="var">n</span>
+    </div>
+    <p class="formula-explain"><strong>DAS</strong> ist die Größe, die in die Messunsicherheit eingeht. Nicht s, sondern sₘ!</p>
+  </div>
+
+  <div class="formula-box">
+    <h4 style="margin-top: 0; color: var(--accent);">4. Der Erwartungswert E(x) bzw. μ</h4>
+    <div class="formula">
+      <span class="var">E(x)</span><span class="op">=</span>lim<sub>n→∞</sub><span class="op"></span><span class="var">x̄</span>
+    </div>
+    <p class="formula-explain">Der <em>wahre</em> Wert — nur erreichbar mit unendlich vielen Messungen. Systematische Fehler stecken hier drin!</p>
+  </div>
+
+  <!-- ===== INTERACTIVE: Streuung des Mittelwerts ===== -->
+  <div class="calc-card">
+    <div class="calc-title">Rechner: Streuung des Mittelwerts</div>
+    <p class="calc-desc">Genau die Frage aus deiner Klausur (Frage 2): Wenn eine Messreihe eine Streuung S hat — was ist die Streuung des Mittelwerts Sₘ?</p>
+    <div class="calc-inputs">
+      <div class="input-group">
+        <label>S (Streuung)</label>
+        <input type="number" id="sm-s" value="2.9" step="0.1">
+      </div>
+      <div class="input-group">
+        <label>n (Anzahl Messwerte)</label>
+        <input type="number" id="sm-n" value="10" step="1" min="1">
+      </div>
+    </div>
+    <div class="calc-output">
+      <div class="result-label">ERGEBNIS</div>
+      <div class="result-value">Sₘ = <span id="sm-result">0.917</span></div>
+      <div class="calc-steps">
+        <div class="step"><span style="color: var(--highlight);">→</span> Sₘ = S / √n</div>
+        <div class="step"><span style="color: var(--highlight);">→</span> Sₘ = <span id="sm-step1">2.9</span> / √<span id="sm-step2">10</span></div>
+        <div class="step"><span style="color: var(--highlight);">→</span> Sₘ = <span id="sm-step1b">2.9</span> / <span id="sm-step3">3.162</span></div>
+        <div class="step"><span style="color: var(--highlight);">→</span> Sₘ ≈ <span id="sm-step4">0.917</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="warning">
+    <p><strong>Klausur-Falle:</strong> In Frage 14 hast du „aus der Streuung der Messreihe" angekreuzt — das war falsch. Die Messunsicherheit berechnet sich aus der <strong>Streuung der Mittelwerte (sₘ)</strong>, nicht aus der Streuung der Einzelwerte (s). Der Mittelwert ist <em>stabiler</em> als ein Einzelwert — deshalb ist seine Streuung kleiner (um den Faktor √n).</p>
+  </div>
+
+</section>
+
+<!-- ===== SECTION 3: KALIBRIERUNG ===== -->
+<section id="kalibrierung">
+  <div class="section-header">
+    <div class="section-num">SEKTION 03</div>
+    <h2>Kalibrierung & <span class="italic">Korrektion</span></h2>
+    <p class="section-intro">Wie aus systematischen Abweichungen ein Korrekturwert wird — und warum lineare Interpolation deine beste Freundin ist.</p>
+  </div>
+
+  <h3>Was passiert bei einer Kalibrierung?</h3>
+
+  <div class="two-col">
+    <div class="info-block">
+      <h4>Das Prinzip (Frage 5)</h4>
+      <p>Eine <strong>hochgenaue Maßverkörperung</strong> (z.B. ein Wägestück mit zertifiziertem Gewicht) wird mit dem zu kalibrierenden Messgerät gemessen.</p>
+      <ul>
+        <li><strong>Anzeigewert</strong> des Messgeräts = Eichgröße x<sub>A</sub></li>
+        <li><strong>Wert der Maßverkörperung</strong> = wahrer Wert x<sub>R</sub></li>
+      </ul>
+      <p>Die Differenz ergibt die Korrektion B.</p>
+    </div>
+    <div class="info-block">
+      <h4>Korrektion B</h4>
+      <div class="formula" style="font-size: 22px;">
+        <span class="var">B</span><span class="op">= -(</span><span class="var">x</span><sub>A</sub><span class="op">-</span><span class="var">x</span><sub>R</sub><span class="op">)</span>
+      </div>
+      <p style="margin-top: 12px;">Oder umgekehrt: <span class="mono">B = x<sub>R</sub> − x<sub>A</sub></span></p>
+      <p>Der korrigierte Wert ist: <span class="mono">x<sub>korr</sub> = x<sub>A</sub> + B</span></p>
+    </div>
+  </div>
+
+  <!-- ===== INTERACTIVE: Korrektion einfach ===== -->
+  <div class="calc-card">
+    <div class="calc-title">Rechner 1: Einfache Korrektion (Frage 8)</div>
+    <p class="calc-desc">Die Waage zeigt 10,2 kg an, der wahre Wert ist 10 kg. Wie groß ist B?</p>
+    <div class="calc-inputs">
+      <div class="input-group">
+        <label>x<sub>A</sub> (Anzeige)</label>
+        <input type="number" id="b-xa" value="10.2" step="0.1">
+      </div>
+      <div class="input-group">
+        <label>x<sub>R</sub> (wahrer Wert)</label>
+        <input type="number" id="b-xr" value="10" step="0.1">
+      </div>
+    </div>
+    <div class="calc-output">
+      <div class="result-label">KORREKTION</div>
+      <div class="result-value">B = <span id="b-result">-0.2</span> kg</div>
+      <div class="calc-steps">
+        <div class="step"><span style="color: var(--highlight);">→</span> B = −(x<sub>A</sub> − x<sub>R</sub>) = −(<span id="b-step-xa">10.2</span> − <span id="b-step-xr">10</span>)</div>
+        <div class="step"><span style="color: var(--highlight);">→</span> B = <span id="b-step-final">−0.2</span></div>
+        <div class="step" style="margin-top: 8px;"><span style="color: var(--highlight);">→</span> Korrigierter Wert: x<sub>korr</sub> = x<sub>A</sub> + B = <span id="b-korr">10</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Lineare Interpolation — wenn deine Messung zwischen zwei Kalibrierpunkten liegt</h3>
+
+  <p>Du hast Kalibrierdaten nur an bestimmten Punkten (z.B. bei 4,1 und 6,7). Aber dein Mittelwert ist 5,8. Was nun? <strong>Linear interpolieren.</strong></p>
+
+  <div class="formula-box">
+    <div class="formula" style="font-size: 18px;">
+      <span class="var">B(x</span><sub>m</sub><span class="var">)</span><span class="op">=</span><span class="var">B</span><sub>1</sub><span class="op">+</span><span style="font-size: 28px;">[</span><span class="op">(</span><span class="var">x</span><sub>m</sub><span class="op">-</span><span class="var">x</span><sub>A1</sub><span class="op">)</span><span class="op">/</span><span class="op">(</span><span class="var">x</span><sub>A2</sub><span class="op">-</span><span class="var">x</span><sub>A1</sub><span class="op">)</span><span style="font-size: 28px;">]</span><span class="op">·</span><span class="op">(</span><span class="var">B</span><sub>2</sub><span class="op">-</span><span class="var">B</span><sub>1</sub><span class="op">)</span>
+    </div>
+  </div>
+
+  <!-- ===== INTERACTIVE: Lineare Interpolation ===== -->
+  <div class="calc-card">
+    <div class="calc-title">Rechner 2: Lineare Interpolation (Frage 1)</div>
+    <p class="calc-desc">Mittelwert x<sub>m</sub> = 5,8. Kalibrierpunkte: bei 4,1 ist B = 0,8, bei 6,7 ist B = 1,1.</p>
+    <div class="calc-inputs">
+      <div class="input-group">
+        <label>x<sub>m</sub> (Mittelwert)</label>
+        <input type="number" id="i-xm" value="5.8" step="0.1">
+      </div>
+      <div class="input-group">
+        <label>x<sub>A1</sub></label>
+        <input type="number" id="i-xa1" value="4.1" step="0.1">
+      </div>
+      <div class="input-group">
+        <label>x<sub>A2</sub></label>
+        <input type="number" id="i-xa2" value="6.7" step="0.1">
+      </div>
+      <div class="input-group">
+        <label>B<sub>1</sub></label>
+        <input type="number" id="i-b1" value="0.8" step="0.1">
+      </div>
+      <div class="input-group">
+        <label>B<sub>2</sub></label>
+        <input type="number" id="i-b2" value="1.1" step="0.1">
+      </div>
+    </div>
+    <div class="calc-output">
+      <div class="result-label">INTERPOLIERTE KORREKTION</div>
+      <div class="result-value">B(x<sub>m</sub>) = <span id="i-result">0.996</span></div>
+      <div class="calc-steps">
+        <div class="step"><span style="color: var(--highlight);">→</span> Anteil: (x<sub>m</sub> − x<sub>A1</sub>) / (x<sub>A2</sub> − x<sub>A1</sub>) = <span id="i-step-anteil">0.654</span></div>
+        <div class="step"><span style="color: var(--highlight);">→</span> Differenz: B<sub>2</sub> − B<sub>1</sub> = <span id="i-step-diff">0.3</span></div>
+        <div class="step"><span style="color: var(--highlight);">→</span> Zugabe: Anteil · Differenz = <span id="i-step-zug">0.196</span></div>
+        <div class="step"><span style="color: var(--highlight);">→</span> B = B<sub>1</sub> + Zugabe = <span id="i-step-final">0.996</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <p><strong>Was Kalibrierdaten alles können (Frage 17):</strong> ✓ Mittelwerte korrigieren · ✓ Zwischen Punkten interpolieren · ✓ Korrektion bilden und auf Anzeigewert addieren · ✓ <em>Systematische Fehler berücksichtigen</em> (das hast du vergessen anzukreuzen!) · ✗ Messunsicherheiten bestimmen können sie <strong>nicht</strong>.</p>
+  </div>
+
+</section>
+
+<!-- ===== SECTION 4: VERTEILUNGEN ===== -->
+<section id="verteilungen">
+  <div class="section-header">
+    <div class="section-num">SEKTION 04</div>
+    <h2>Normal- vs. <span class="italic">t-Verteilung</span></h2>
+    <p class="section-intro">Wann nimmst du welche? Eine Verwechslung kostet sofort Punkte — wie bei dir in Frage 13 und 15.</p>
+  </div>
+
+  <!-- ===== SVG Visualisierung ===== -->
+  <div class="distribution-viz">
+    <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="grad1" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#4F8CB8;stop-opacity:0.4"/>
+          <stop offset="100%" style="stop-color:#4F8CB8;stop-opacity:0"/>
+        </linearGradient>
+        <linearGradient id="grad2" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#C8553D;stop-opacity:0.4"/>
+          <stop offset="100%" style="stop-color:#C8553D;stop-opacity:0"/>
+        </linearGradient>
+      </defs>
+      <!-- Axis -->
+      <line x1="50" y1="270" x2="650" y2="270" stroke="#1A2332" stroke-width="2"/>
+      <line x1="350" y1="270" x2="350" y2="40" stroke="#1A2332" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text x="345" y="295" font-family="JetBrains Mono" font-size="13" fill="#1A2332">μ</text>
+      
+      <!-- Normal distribution (blue) -->
+      <path d="M 80 270 Q 150 270 200 250 Q 270 220 320 130 Q 340 70 350 60 Q 360 70 380 130 Q 430 220 500 250 Q 550 270 620 270 Z" 
+            fill="url(#grad1)" stroke="#4F8CB8" stroke-width="2.5"/>
+      
+      <!-- t-distribution (red) - wider, lower peak -->
+      <path d="M 50 270 Q 130 268 180 245 Q 240 215 310 145 Q 340 95 350 90 Q 360 95 390 145 Q 460 215 520 245 Q 570 268 650 270 Z" 
+            fill="url(#grad2)" stroke="#C8553D" stroke-width="2.5" stroke-dasharray="6 3"/>
+      
+      <!-- Labels -->
+      <rect x="60" y="60" width="14" height="14" fill="#4F8CB8"/>
+      <text x="82" y="72" font-family="Fraunces" font-size="16" font-weight="600" fill="#1A2332">Normalverteilung (n → ∞ oder σ bekannt)</text>
+      
+      <rect x="60" y="90" width="14" height="14" fill="none" stroke="#C8553D" stroke-width="2" stroke-dasharray="3 2"/>
+      <text x="82" y="102" font-family="Fraunces" font-size="16" font-weight="600" fill="#1A2332">t-Verteilung (kleine Stichprobe, n &lt; 25)</text>
+      
+      <!-- Annotation -->
+      <text x="350" y="30" text-anchor="middle" font-family="Fraunces" font-size="14" font-style="italic" fill="#1A2332">Vergleich der Verteilungen</text>
+      
+      <!-- Arrow showing wider tails of t -->
+      <path d="M 90 240 Q 70 220 80 200" stroke="#C8553D" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+      <text x="20" y="195" font-family="JetBrains Mono" font-size="10" fill="#C8553D">breitere</text>
+      <text x="20" y="207" font-family="JetBrains Mono" font-size="10" fill="#C8553D">Flanken</text>
+      
+      <defs>
+        <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#C8553D"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Kriterium</th>
+        <th>Normalverteilung</th>
+        <th>t-Verteilung (Student)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Wann verwenden?</strong></td>
+        <td>n ≥ 25 Messwerte<br><em>oder</em> σ ist bekannt</td>
+        <td><span class="yes">n &lt; 25</span> Messwerte<br>(σ unbekannt, aus s geschätzt)</td>
+      </tr>
+      <tr>
+        <td><strong>Form</strong></td>
+        <td>Schmaler Peak, schmale Flanken</td>
+        <td>Niedrigerer Peak, breitere Flanken</td>
+      </tr>
+      <tr>
+        <td><strong>Parameter</strong></td>
+        <td>μ, σ</td>
+        <td>Freiheitsgrade ν = n − 1</td>
+      </tr>
+      <tr>
+        <td><strong>Faktor für 95%</strong></td>
+        <td>k ≈ 2 (konstant)</td>
+        <td>c-Wert hängt von n ab (immer &gt; 2)</td>
+      </tr>
+      <tr>
+        <td><strong>Bei 6 Messwerten?</strong></td>
+        <td class="no">✗ falsch</td>
+        <td class="yes">✓ DAS ist die richtige</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="insight">
+    <p><strong>Eselsbrücke:</strong> <em>Wenige Messwerte = unsicherer = breitere Verteilung</em>. Die t-Verteilung „verzeiht" dir, dass du σ nicht kennst, indem sie das Konfidenzintervall künstlich verbreitert. Je mehr Messwerte du hast, desto näher kommt sie der Normalverteilung. Ab ~25 Messwerten sind sie praktisch ununterscheidbar.</p>
+  </div>
+
+  <div class="warning">
+    <p><strong>Frage 13 & 15 — beide falsch beantwortet:</strong> Bei 6 Messwerten <strong>immer</strong> die <span class="highlight-text">t-Verteilung</span> verwenden. Niemals Gaußsche Normalverteilung bei so kleinen Stichproben!</p>
+  </div>
+
+</section>
+
+<!-- ===== SECTION 5: MESSUNSICHERHEIT ===== -->
+<section id="unsicherheit">
+  <div class="section-header">
+    <div class="section-num">SEKTION 05</div>
+    <h2>Mess-<span class="italic">unsicherheit</span> u</h2>
+    <p class="section-intro">Die Königsdisziplin. So gibst du an, wie sicher dein Messergebnis eigentlich ist.</p>
+  </div>
+
+  <h3>Die Formel</h3>
+
+  <div class="formula-box" style="background: var(--highlight); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink);">
+    <div class="formula" style="font-size: 26px;">
+      <span class="var">u</span><span class="op">=</span><span class="var">c</span><span class="op">·</span><span class="var">s</span><sub>m</sub>
+    </div>
+    <p class="formula-explain">c-Wert kommt aus der <strong>t-Verteilung</strong> für gewünschte statistische Sicherheit (z.B. 95%)<br>s<sub>m</sub> ist die Streuung des Mittelwerts (s/√n) — <strong>NICHT</strong> die Streuung der Messreihe!</p>
+  </div>
+
+  <h3>Das vollständige Messergebnis</h3>
+
+  <div class="formula-box">
+    <div class="formula" style="font-size: 26px;">
+      <span class="var">x</span><span class="op">=</span><span class="var">x</span><sub>korr</sub><span class="op">±</span><span class="var">u</span>
+      <span style="font-size: 16px; color: var(--ink-soft); margin-left: 12px;">(bei P% Sicherheit)</span>
+    </div>
+    <p class="formula-explain">Beispiel: x = 3,9 g/kg ± 0,2 g/kg (95%)</p>
+  </div>
+
+  <h3>Was bedeutet das eigentlich? (Frage 10)</h3>
+
+  <div class="two-col">
+    <div class="info-block" style="background: var(--green-bg); border-color: var(--green);">
+      <h4 style="color: var(--green);">✓ RICHTIG</h4>
+      <p>Der <strong>Erwartungswert</strong> der Messreihe liegt mit 95% Wahrscheinlichkeit im Intervall [3,7; 4,1] g/kg.</p>
+      <p style="font-size: 15px; font-style: italic; color: var(--ink-soft);">→ Das Intervall sagt etwas über den <strong>wahren Wert</strong> aus, den wir suchen.</p>
+    </div>
+    <div class="info-block" style="background: var(--red-bg); border-color: var(--red);">
+      <h4 style="color: var(--red);">✗ FALSCH (dein Fehler in Frage 10)</h4>
+      <p>Der <strong>Mittelwert</strong> der Messreihe liegt mit 95% im Intervall [3,7; 4,1] g/kg.</p>
+      <p style="font-size: 15px; font-style: italic; color: var(--ink-soft);">→ Quatsch! Der Mittelwert ist <strong>3,9</strong> — exakt. Da gibt es nichts zu „mit 95%" zu sagen.</p>
+    </div>
+  </div>
+
+  <div class="insight">
+    <p><strong>Merkregel:</strong> Die Messunsicherheit beschreibt das Intervall um deinen Mittelwert, in dem der <strong>Erwartungswert</strong> (der wahre Wert) wahrscheinlich liegt — nicht der Mittelwert selbst. Den hast du ja bereits berechnet!</p>
+  </div>
+
+  <h3>Sonderfall: Genauigkeitsklasse (Frage 9)</h3>
+
+  <div class="info-block">
+    <p>Wenn ein Messergebnis als <span class="mono">22 Ω ± 0,25 Ω</span> ohne Angabe einer Wahrscheinlichkeit (z.B. ohne „95%") angegeben wird, dann wurde es <strong>nicht</strong> über die t-Verteilung ermittelt, sondern über die <strong>Genauigkeitsklasse</strong> des Messgeräts.</p>
+    <p style="margin-top: 12px;">→ Die Genauigkeitsklasse ist eine Geräteeigenschaft, gibt den maximalen Fehler in Prozent vom Messbereichsendwert an.</p>
+    <p style="margin-top: 12px; font-style: italic; color: var(--accent);"><strong>Faustregel:</strong> Mit „±" und Prozent-Angabe → t-Verteilung. Mit „±" allein und festem Wert → Genauigkeitsklasse.</p>
+  </div>
+
+</section>
+
+<!-- ===== SECTION 6: WORKFLOW ===== -->
+<section id="workflow">
+  <div class="section-header">
+    <div class="section-num">SEKTION 06</div>
+    <h2>Der <span class="italic">Workflow</span></h2>
+    <p class="section-intro">Das hier ist Frage 3 — exakt die Reihenfolge, die du falsch hattest. Lerne sie auswendig.</p>
+  </div>
+
+  <div class="workflow">
+
+    <div class="workflow-step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <h4>Anzeigewerte sammeln</h4>
+        <p>Du nimmst n Messwerte auf. Beispiel: 10 Messungen einer Spannung.</p>
+        <div class="formula-inline">x₁, x₂, x₃, ..., xₙ</div>
+      </div>
+    </div>
+    <div class="workflow-arrow">↓</div>
+
+    <div class="workflow-step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <h4>Mittelwert bilden</h4>
+        <p>Aus den Anzeigewerten wird der <strong>Mittelwert</strong> berechnet.</p>
+        <div class="formula-inline">x̄ = (1/n) · Σxᵢ</div>
+      </div>
+    </div>
+    <div class="workflow-arrow">↓</div>
+
+    <div class="workflow-step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <h4>Liegen Kalibrierdaten vor? → Korrektion bilden</h4>
+        <p>Aus den Kalibrierdaten ergibt sich eine <strong>Korrektion</strong> B (ggf. durch lineare Interpolation).</p>
+        <div class="formula-inline">B = f(Kalibrierdaten)</div>
+      </div>
+    </div>
+    <div class="workflow-arrow">↓</div>
+
+    <div class="workflow-step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <h4>Korrigierten Mittelwert berechnen</h4>
+        <p>Damit wird ein <strong>korrigierter Mittelwert</strong> gebildet.</p>
+        <div class="formula-inline">x̄_korr = x̄ + B</div>
+      </div>
+    </div>
+    <div class="workflow-arrow">↓</div>
+
+    <div class="workflow-step">
+      <div class="step-num">05</div>
+      <div class="step-content">
+        <h4>Streuung berechnen</h4>
+        <p>Aus den Anzeigewerten und ihrer Anzahl berechnest du die <strong>Streuung</strong> s.</p>
+        <div class="formula-inline">s = √[(1/(n−1)) · Σ(xᵢ−x̄)²]</div>
+      </div>
+    </div>
+    <div class="workflow-arrow">↓</div>
+
+    <div class="workflow-step">
+      <div class="step-num">06</div>
+      <div class="step-content">
+        <h4>Streuung des Mittelwerts berechnen</h4>
+        <p>Aus der Streuung s und der Anzahl n berechnest du die <strong>Streuung des Mittelwerts</strong>.</p>
+        <div class="formula-inline">sₘ = s / √n</div>
+      </div>
+    </div>
+    <div class="workflow-arrow">↓</div>
+
+    <div class="workflow-step">
+      <div class="step-num">07</div>
+      <div class="step-content">
+        <h4>c-Wert aus t-Verteilung ablesen</h4>
+        <p>Für die gewünschte statistische Sicherheit (z.B. 95%) und n−1 Freiheitsgrade liest du den <strong>c-Wert der t-Verteilung</strong> aus der Tabelle ab.</p>
+        <div class="formula-inline">c = c(n−1, P%)</div>
+      </div>
+    </div>
+    <div class="workflow-arrow">↓</div>
+
+    <div class="workflow-step">
+      <div class="step-num">08</div>
+      <div class="step-content">
+        <h4>Messunsicherheit berechnen</h4>
+        <p>Multipliziere sₘ mit dem c-Wert → das ist deine <strong>Messunsicherheit</strong> u.</p>
+        <div class="formula-inline">u = c · sₘ</div>
+      </div>
+    </div>
+    <div class="workflow-arrow">↓</div>
+
+    <div class="workflow-step" style="background: var(--highlight); border-width: 3px;">
+      <div class="step-num">09</div>
+      <div class="step-content">
+        <h4>Ergebnis mit statistischer Sicherheit angeben</h4>
+        <p>Gib das Ergebnis mit der <strong>statistischen Sicherheit</strong> an.</p>
+        <div class="formula-inline">x = x̄_korr ± u  (bei P%)</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="warning">
+    <p><strong>Was du in Frage 3 falsch hattest:</strong> Du hast die Reihenfolge der Begriffe durcheinander gebracht. Insbesondere die Stelle „Multipliziert mit dem/der ___ ergibt er/sie den/die ___" — da gehört rein: <strong>c-Wert der t-Verteilung</strong> (das ist der Multiplikator) und <strong>Messunsicherheit</strong> (das ist das Ergebnis). Die statistische Sicherheit kommt nur als <em>Angabe</em> hinzu, ganz am Ende.</p>
+  </div>
+
+</section>
+
+<!-- ===== SECTION 7: DEINE FEHLER ===== -->
+<section id="fehleranalyse">
+  <div class="section-header">
+    <div class="section-num">SEKTION 07</div>
+    <h2>Deine <span class="italic">Fehler</span> verstehen</h2>
+    <p class="section-intro">Konkrete Auswertung jeder verlorenen Punkte-Quelle. Daraus lernst du am meisten.</p>
+  </div>
+
+  <!-- Frage 5 -->
+  <div class="mistake-card">
+    <div class="frage-label">FRAGE 5 · 0/1</div>
+    <h4>Wie ermittelt man bei einer Kalibrierung Werte der Eichgröße?</h4>
+    <div class="mistake-grid">
+      <div class="mistake-box wrong">
+        <div class="label">DU HAST GEWÄHLT</div>
+        Optionen <strong>b</strong> und <strong>c</strong>: „Wägestücke werden mit Kalibriergerät UND Referenzgerät gemessen…"
+      </div>
+      <div class="mistake-box right">
+        <div class="label">RICHTIG WÄRE</div>
+        Option <strong>a</strong>: Maßverkörperung wird mit dem zu kalibrierenden Messgerät gemessen. Der Anzeigewert ist die Eichgröße, der Wert der Maßverkörperung ist die Messgröße.
+      </div>
+    </div>
+    <div class="mistake-explanation">
+      <strong>Warum?</strong> Eine Kalibrierung braucht <em>nur ein</em> Messgerät und einen <em>bekannten</em> Referenzwert (die Maßverkörperung). Ein zweites Messgerät („Referenzmessgerät") ist nicht nötig — die Maßverkörperung <em>ist</em> die Referenz. Das ist der Unterschied zwischen Kalibrierung und Vergleichsmessung.
+    </div>
+  </div>
+
+  <!-- Frage 9 -->
+  <div class="mistake-card">
+    <div class="frage-label">FRAGE 9 · 0/1</div>
+    <h4>22 Ω ± 0,25 Ω — wie ermittelt?</h4>
+    <div class="mistake-grid">
+      <div class="mistake-box wrong">
+        <div class="label">DU HAST GEWÄHLT</div>
+        „Es wurde mit Hilfe der t-Verteilung ermittelt"
+      </div>
+      <div class="mistake-box right">
+        <div class="label">RICHTIG WÄRE</div>
+        „Es wurde mit Hilfe einer Genauigkeitsklasse ermittelt"
+      </div>
+    </div>
+    <div class="mistake-explanation">
+      <strong>Warum?</strong> Bei der t-Verteilung wird <em>immer</em> eine statistische Sicherheit (z.B. 95%) mit angegeben. Fehlt diese, handelt es sich um eine <strong>Genauigkeitsklasse</strong> — eine Geräteeigenschaft, kein statistisches Ergebnis. Schau auf die Klammer: keine „(95%)" → keine t-Verteilung!
+    </div>
+  </div>
+
+  <!-- Frage 10 -->
+  <div class="mistake-card">
+    <div class="frage-label">FRAGE 10 · 0/1</div>
+    <h4>x = 3,9 g/kg ± 0,2 g/kg (95%) — was bedeutet das?</h4>
+    <div class="mistake-grid">
+      <div class="mistake-box wrong">
+        <div class="label">DU HAST GEWÄHLT</div>
+        „Der <strong>Mittelwert</strong> der Messreihe liegt mit 95% im Intervall 3,7–4,1 g/kg"
+      </div>
+      <div class="mistake-box right">
+        <div class="label">RICHTIG WÄRE</div>
+        „Der <strong>Erwartungswert</strong> der Messreihe liegt mit 95% im Intervall 3,7–4,1 g/kg"
+      </div>
+    </div>
+    <div class="mistake-explanation">
+      <strong>Warum?</strong> Der Mittelwert <em>ist</em> 3,9 g/kg — fix, exakt, kein „liegt im Intervall mit 95%". Das Intervall ist eine Aussage über den <strong>wahren Wert</strong> (den Erwartungswert) — die Größe, die du eigentlich messen willst und die du nie exakt kennst.
+    </div>
+  </div>
+
+  <!-- Frage 11 -->
+  <div class="mistake-card">
+    <div class="frage-label">FRAGE 11 · 0/1</div>
+    <h4>Wasser hat sich unter Sonneneinstrahlung erwärmt — welcher Messfehler?</h4>
+    <div class="mistake-grid">
+      <div class="mistake-box wrong">
+        <div class="label">DU HAST GEWÄHLT</div>
+        „Störeinfluss"
+      </div>
+      <div class="mistake-box right">
+        <div class="label">RICHTIG WÄRE</div>
+        „keiner"
+      </div>
+    </div>
+    <div class="mistake-explanation">
+      <strong>Warum?</strong> Achtung, Fangfrage! Wenn du die <em>aktuelle</em> Temperatur des (mittlerweile erwärmten) Wassers messen willst — und sie korrekt misst — liegt <strong>kein Messfehler</strong> vor. Die Sonne hat zwar das Wasser erwärmt, aber das ist eine <em>Veränderung des Messobjekts</em>, nicht der Messung. Du misst genau, was im Glas ist. Anders wäre es, wenn die Sonne <em>das Thermometer</em> erwärmt hätte → dann wäre es ein Störeinfluss.
+    </div>
+  </div>
+
+  <!-- Frage 13 -->
+  <div class="mistake-card">
+    <div class="frage-label">FRAGE 13 · 0/1</div>
+    <h4>Welche Verteilung bei 6 Messwerten?</h4>
+    <div class="mistake-grid">
+      <div class="mistake-box wrong">
+        <div class="label">DU HAST GEWÄHLT</div>
+        „Gaußsche Normalverteilung"
+      </div>
+      <div class="mistake-box right">
+        <div class="label">RICHTIG WÄRE</div>
+        „Studentsche t-Verteilung"
+      </div>
+    </div>
+    <div class="mistake-explanation">
+      <strong>Warum?</strong> Faustregel: <span class="highlight-text">n &lt; 25 → t-Verteilung</span>. Immer. Die Normalverteilung gilt nur bei großen Stichproben (n ≥ 25) oder wenn σ exakt bekannt ist. Bei 6 Messwerten musst du die Unsicherheit über σ einkalkulieren — das macht die t-Verteilung.
+    </div>
+  </div>
+
+  <!-- Frage 14 -->
+  <div class="mistake-card">
+    <div class="frage-label">FRAGE 14 · 0/1</div>
+    <h4>Woraus berechnet man die Messunsicherheit?</h4>
+    <div class="mistake-grid">
+      <div class="mistake-box wrong">
+        <div class="label">DU HAST GEWÄHLT</div>
+        „aus der Streuung der Messreihe" (s)
+      </div>
+      <div class="mistake-box right">
+        <div class="label">RICHTIG WÄRE</div>
+        „aus der Streuung der Mittelwerte" (sₘ)
+      </div>
+    </div>
+    <div class="mistake-explanation">
+      <strong>Warum?</strong> Die Messunsicherheit beschreibt, wie sicher dein <em>Mittelwert</em> ist — also brauchst du die Streuung <em>der Mittelwerte</em>, nicht der Einzelwerte. Der Mittelwert ist immer stabiler als ein einzelner Messwert (eben um den Faktor √n). Formel: <span class="mono">u = c · sₘ = c · s/√n</span>.
+    </div>
+  </div>
+
+  <!-- Frage 15 -->
+  <div class="mistake-card">
+    <div class="frage-label">FRAGE 15 · 0/1</div>
+    <h4>Welche Verteilung für Messunsicherheit bei 6 Messwerten?</h4>
+    <div class="mistake-grid">
+      <div class="mistake-box wrong">
+        <div class="label">DU HAST GEWÄHLT</div>
+        „Normalverteilung"
+      </div>
+      <div class="mistake-box right">
+        <div class="label">RICHTIG WÄRE</div>
+        „t-Verteilung"
+      </div>
+    </div>
+    <div class="mistake-explanation">
+      <strong>Warum?</strong> Genau wie Frage 13: kleine Stichprobe → t-Verteilung. <span style="color: var(--red);">Das ist die zweite Frage, in der du diesen Fehler gemacht hast.</span> Präg dir die Regel ein: <strong>n &lt; 25 = t. Immer.</strong>
+    </div>
+  </div>
+
+  <!-- Frage 18 -->
+  <div class="mistake-card">
+    <div class="frage-label">FRAGE 18 · 0/1</div>
+    <h4>Zweileiter- statt Vierleiterschaltung beim Widerstandsthermometer</h4>
+    <div class="mistake-grid">
+      <div class="mistake-box wrong">
+        <div class="label">DU HAST GEWÄHLT</div>
+        „Störeinfluss"
+      </div>
+      <div class="mistake-box right">
+        <div class="label">RICHTIG WÄRE</div>
+        „Gerätefehler"
+      </div>
+    </div>
+    <div class="mistake-explanation">
+      <strong>Warum?</strong> Der Leitungswiderstand verfälscht das Ergebnis, weil das Messgerät <em>falsch konfiguriert/aufgebaut</em> ist. Das ist eine Eigenschaft des Messsystems selbst → <strong>Gerätefehler</strong>. Ein Störeinfluss wäre etwas von außen (z.B. Temperatur, EMV). Hier ist es eine intrinsische Eigenschaft der Schaltung.
+    </div>
+  </div>
+
+  <!-- Frage 4 -->
+  <div class="mistake-card">
+    <div class="frage-label">FRAGE 4 · 0.13/1</div>
+    <h4>Fehlerarten-Zuordnung (mehrere Lücken falsch)</h4>
+    <p>Hier eine Übersicht über die <strong>richtigen Zuordnungen</strong>, die du dir merken musst:</p>
+    <table class="compare-table" style="margin-top: 14px;">
+      <thead>
+        <tr><th>Beispiel</th><th>Richtige Antwort</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Etwas anderes misst, als man messen will</td><td class="yes">Repräsentativitätsfehler</td></tr>
+        <tr><td>Thermometer verändert die gemessene Temperatur</td><td class="yes">Rückwirkung der Messeinrichtung auf das Messobjekt</td></tr>
+        <tr><td>Sonne erwärmt einen Arm der Hebelwaage</td><td class="yes">Störeinfluss ✓ (das hattest du richtig)</td></tr>
+        <tr><td>Hebelwaagen-Arm fertigungsbedingt zu lang</td><td class="yes">Gerätefehler</td></tr>
+        <tr><td>Charakterisierung Sonne-Fall</td><td class="yes">zufälliger Fehler (Sonne schwankt durch Wolken, Tageszeit)</td></tr>
+        <tr><td>Charakterisierung „zu lang"-Fall</td><td class="yes">systematischer Fehler (Abweichung immer gleich)</td></tr>
+        <tr><td>Waage hat Spiel im Lager</td><td class="yes">zufälliger Fehler / Gerätefehler</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Frage 6 -->
+  <div class="mistake-card">
+    <div class="frage-label">FRAGE 6 · 0.5/1</div>
+    <h4>Welche Aussagen über den Erwartungswert sind richtig?</h4>
+    <div class="mistake-grid">
+      <div class="mistake-box wrong">
+        <div class="label">DU HAST VERPASST</div>
+        „Der Mittelwert einer Messreihe bildet eine Abschätzung an den Erwartungswert."
+      </div>
+      <div class="mistake-box right">
+        <div class="label">DAS IST RICHTIG</div>
+        Genau das ist die Definition des Mittelwerts in der Messtechnik!
+      </div>
+    </div>
+    <div class="mistake-explanation">
+      <strong>Merken:</strong> Mittelwert = <em>Schätzer</em> für den Erwartungswert. Je mehr Messwerte, desto besser die Schätzung. Bei n → ∞ würden sie identisch.
+    </div>
+  </div>
+
+  <!-- Frage 17 -->
+  <div class="mistake-card">
+    <div class="frage-label">FRAGE 17 · 0.75/1</div>
+    <h4>Wie kann man Kalibrierdaten verwenden?</h4>
+    <div class="mistake-grid">
+      <div class="mistake-box wrong">
+        <div class="label">DU HAST VERPASST</div>
+        „Man kann den systematischen Fehler berücksichtigen"
+      </div>
+      <div class="mistake-box right">
+        <div class="label">DAS IST RICHTIG</div>
+        Genau das ist der Kern der Kalibrierung!
+      </div>
+    </div>
+    <div class="mistake-explanation">
+      <strong>Merken:</strong> Kalibrierung erfasst <strong>systematische Fehler</strong> (insbesondere des Geräts). <em>Nicht</em> erfassbar sind Störeinflüsse, Rückwirkungen und zufällige Fehler.
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== SECTION 8: QUIZ ===== -->
+<section id="quiz">
+  <div class="section-header">
+    <div class="section-num">SEKTION 08</div>
+    <h2>Übungs-<span class="italic">Quiz</span></h2>
+    <p class="section-intro">Teste, ob es sitzt. Klick auf die Antwort — du bekommst sofort Feedback mit Erklärung.</p>
+  </div>
+
+  <div id="quiz-container"></div>
+
+  <div id="quiz-score" style="text-align: center; margin-top: 40px; padding: 30px; background: var(--paper-dark); border: 2px solid var(--ink); border-radius: 6px; display: none;">
+    <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.3em; color: var(--accent); margin-bottom: 12px;">DEIN ERGEBNIS</div>
+    <div style="font-family: 'Fraunces', serif; font-size: 64px; font-weight: 900; line-height: 1;"><span id="quiz-score-num">0</span><span style="color: var(--ink-soft); font-size: 36px;">/<span id="quiz-score-total">10</span></span></div>
+    <div id="quiz-feedback" style="margin-top: 16px; font-style: italic;"></div>
+  </div>
+
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="signature">Du schaffst das.</div>
+  <p>Wiederhol die Sektionen, in denen du dir unsicher fühlst — und nimm die Klausur beim zweiten Mal mit.</p>
+  <p style="margin-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-soft);">⟶ Messtechnik · Auswertung von Messreihen · Berliner Hochschule für Technik</p>
+</footer>
+
+</div>
+
+<script>
+// ===== Rechner: Streuung des Mittelwerts =====
+function updateSm() {
+  const s = parseFloat(document.getElementById('sm-s').value) || 0;
+  const n = parseFloat(document.getElementById('sm-n').value) || 1;
+  const sqrtN = Math.sqrt(n);
+  const sm = s / sqrtN;
+  
+  document.getElementById('sm-result').textContent = sm.toFixed(3);
+  document.getElementById('sm-step1').textContent = s;
+  document.getElementById('sm-step1b').textContent = s;
+  document.getElementById('sm-step2').textContent = n;
+  document.getElementById('sm-step3').textContent = sqrtN.toFixed(3);
+  document.getElementById('sm-step4').textContent = sm.toFixed(3);
+}
+document.getElementById('sm-s').addEventListener('input', updateSm);
+document.getElementById('sm-n').addEventListener('input', updateSm);
+
+// ===== Rechner: Einfache Korrektion =====
+function updateB() {
+  const xa = parseFloat(document.getElementById('b-xa').value) || 0;
+  const xr = parseFloat(document.getElementById('b-xr').value) || 0;
+  const B = -(xa - xr);
+  const korr = xa + B;
+  
+  document.getElementById('b-result').textContent = B.toFixed(2);
+  document.getElementById('b-step-xa').textContent = xa;
+  document.getElementById('b-step-xr').textContent = xr;
+  document.getElementById('b-step-final').textContent = B.toFixed(2);
+  document.getElementById('b-korr').textContent = korr.toFixed(2);
+}
+document.getElementById('b-xa').addEventListener('input', updateB);
+document.getElementById('b-xr').addEventListener('input', updateB);
+
+// ===== Rechner: Interpolation =====
+function updateI() {
+  const xm = parseFloat(document.getElementById('i-xm').value) || 0;
+  const xa1 = parseFloat(document.getElementById('i-xa1').value) || 0;
+  const xa2 = parseFloat(document.getElementById('i-xa2').value) || 0;
+  const b1 = parseFloat(document.getElementById('i-b1').value) || 0;
+  const b2 = parseFloat(document.getElementById('i-b2').value) || 0;
+  
+  const anteil = (xa2 - xa1) !== 0 ? (xm - xa1) / (xa2 - xa1) : 0;
+  const diff = b2 - b1;
+  const zug = anteil * diff;
+  const B = b1 + zug;
+  
+  document.getElementById('i-result').textContent = B.toFixed(3);
+  document.getElementById('i-step-anteil').textContent = anteil.toFixed(3);
+  document.getElementById('i-step-diff').textContent = diff.toFixed(3);
+  document.getElementById('i-step-zug').textContent = zug.toFixed(3);
+  document.getElementById('i-step-final').textContent = B.toFixed(3);
+}
+['i-xm','i-xa1','i-xa2','i-b1','i-b2'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateI);
+});
+
+// ===== Quiz =====
+const quizQuestions = [
+  {
+    q: "Eine Messreihe mit 16 Messwerten hat eine Streuung von S = 3,2. Wie groß ist die Streuung des Mittelwerts?",
+    options: ["3,2", "0,8", "0,2", "1,6"],
+    correct: 1,
+    explain: "Sₘ = S/√n = 3,2/√16 = 3,2/4 = 0,8"
+  },
+  {
+    q: "Welche Verteilung verwendet man bei 8 Messwerten?",
+    options: ["Normalverteilung", "Studentsche t-Verteilung", "Chi-Quadrat-Verteilung", "Gleichverteilung"],
+    correct: 1,
+    explain: "Bei n < 25 immer t-Verteilung. 8 Messwerte sind eine kleine Stichprobe."
+  },
+  {
+    q: "Was bedeutet x = 12,3 V ± 0,4 V (95%)?",
+    options: [
+      "Der Mittelwert liegt mit 95% Sicherheit im Intervall 11,9 – 12,7 V",
+      "Der Erwartungswert liegt mit 95% Sicherheit im Intervall 11,9 – 12,7 V",
+      "Alle Messwerte liegen im Intervall 11,9 – 12,7 V",
+      "Die Streuung beträgt 0,4 V"
+    ],
+    correct: 1,
+    explain: "Das Intervall macht eine Aussage über den ERWARTUNGSWERT — den wahren Wert. Der Mittelwert ist bereits exakt bekannt (12,3 V)."
+  },
+  {
+    q: "Eine Waage zeigt 5,3 kg an, das Referenzgewicht beträgt 5,0 kg. Wie groß ist die Korrektion B?",
+    options: ["+0,3 kg", "-0,3 kg", "+0,5 kg", "0 kg"],
+    correct: 1,
+    explain: "B = -(xA − xR) = -(5,3 − 5,0) = -0,3 kg. Das Minus, weil die Waage zu viel anzeigt — wir korrigieren nach unten."
+  },
+  {
+    q: "Welcher Fehler liegt vor, wenn beim Messen mit dem Multimeter die Schaltung selbst belastet wird?",
+    options: ["Störeinfluss", "Gerätefehler", "Rückwirkung der Messeinrichtung auf das Messobjekt", "Repräsentativitätsfehler"],
+    correct: 2,
+    explain: "Klassisches Beispiel: Das Messgerät verändert durch seinen Innenwiderstand die zu messende Größe → Rückwirkung."
+  },
+  {
+    q: "Was lässt sich mit Kalibrierdaten NICHT machen?",
+    options: [
+      "Mittelwerte korrigieren",
+      "Zwischen Stützpunkten interpolieren",
+      "Messunsicherheit bestimmen",
+      "Systematische Fehler berücksichtigen"
+    ],
+    correct: 2,
+    explain: "Messunsicherheit braucht statistische Auswertung (Streuung, t-Verteilung). Kalibrierdaten geben nur Korrekturwerte für systematische Fehler."
+  },
+  {
+    q: "Die Messung wird in einem schlecht repräsentativen Probenvolumen durchgeführt. Welcher Fehler?",
+    options: ["Gerätefehler", "Störeinfluss", "Rückwirkung", "Repräsentativitätsfehler"],
+    correct: 3,
+    explain: "Wenn die Probe das Gesamtsystem nicht repräsentativ abbildet → Repräsentativitätsfehler."
+  },
+  {
+    q: "Welche Aussage ist FALSCH?",
+    options: [
+      "Systematische Fehler sind im Erwartungswert enthalten",
+      "Zufällige Fehler verschwinden bei unendlich vielen Messungen",
+      "Ein Störeinfluss lässt sich durch Kalibrierung korrigieren",
+      "Der Mittelwert ist eine Schätzung für den Erwartungswert"
+    ],
+    correct: 2,
+    explain: "Ein Störeinfluss lässt sich NICHT durch Kalibrierung korrigieren — das ist genau der Unterschied zu einem Gerätefehler."
+  },
+  {
+    q: "Bei 12 Messwerten zur Bestimmung der Messunsicherheit — welche Verteilung?",
+    options: ["Normalverteilung mit k=2", "t-Verteilung mit ν=11", "t-Verteilung mit ν=12", "Beide gleich gültig"],
+    correct: 1,
+    explain: "t-Verteilung mit ν = n−1 = 11 Freiheitsgraden. Die Freiheitsgrade sind immer n−1, nicht n."
+  },
+  {
+    q: "Wenn ein Messergebnis mit „22,5 mA ± 0,1 mA“ (ohne Prozentangabe) angegeben wird, wurde es ermittelt durch:",
+    options: ["t-Verteilung", "Normalverteilung", "Genauigkeitsklasse", "Mittelwertbildung"],
+    correct: 2,
+    explain: "Fehlt die Wahrscheinlichkeitsangabe (z.B. 95%), handelt es sich um die Genauigkeitsklasse des Messgeräts — keine statistische Auswertung."
+  }
+];
+
+let answeredCount = 0;
+let correctCount = 0;
+
+const container = document.getElementById('quiz-container');
+quizQuestions.forEach((q, idx) => {
+  const card = document.createElement('div');
+  card.className = 'quiz-card';
+  card.innerHTML = `
+    <div class="quiz-question">
+      <span class="qnum">FRAGE ${String(idx + 1).padStart(2, '0')}</span>
+      ${q.q}
+    </div>
+    <div class="quiz-options" id="q-${idx}-opts">
+      ${q.options.map((opt, i) => `
+        <button class="quiz-option" data-q="${idx}" data-i="${i}">
+          <span class="marker">${String.fromCharCode(97 + i)}.</span>${opt}
+        </button>
+      `).join('')}
+    </div>
+    <div class="quiz-explanation" id="q-${idx}-exp">
+      <strong>Erklärung:</strong> ${q.explain}
+    </div>
+  `;
+  container.appendChild(card);
+});
+
+document.querySelectorAll('.quiz-option').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    const qIdx = parseInt(btn.dataset.q);
+    const optIdx = parseInt(btn.dataset.i);
+    const opts = document.getElementById(`q-${qIdx}-opts`);
+    
+    // Already answered?
+    if (opts.querySelector('.answered')) return;
+    
+    const correctIdx = quizQuestions[qIdx].correct;
+    
+    opts.querySelectorAll('.quiz-option').forEach((b, i) => {
+      b.classList.add('answered');
+      if (i === correctIdx) b.classList.add('correct');
+      if (i === optIdx && optIdx !== correctIdx) b.classList.add('incorrect');
+    });
+    
+    document.getElementById(`q-${qIdx}-exp`).classList.add('show');
+    
+    answeredCount++;
+    if (optIdx === correctIdx) correctCount++;
+    
+    if (answeredCount === quizQuestions.length) {
+      document.getElementById('quiz-score').style.display = 'block';
+      document.getElementById('quiz-score-num').textContent = correctCount;
+      document.getElementById('quiz-score-total').textContent = quizQuestions.length;
+      const fb = document.getElementById('quiz-feedback');
+      const pct = correctCount / quizQuestions.length;
+      if (pct >= 0.8) fb.textContent = "Stark! Du bist bereit für die Klausur. 🎯";
+      else if (pct >= 0.6) fb.textContent = "Schon gut — schau dir die Fehler nochmal an.";
+      else fb.textContent = "Noch nicht ganz da. Geh die Sektionen oben nochmal durch.";
+    }
+  });
+});
+
+</script>
+
+</body>
+</html>
